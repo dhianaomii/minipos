@@ -1,0 +1,273 @@
+
+PROGRAM MiniPOS
+KAMUS
+    nama1, nama2, nama3 : string
+    harga1, harga2, harga3 : integer
+    stok1, stok2, stok3 : integer
+
+    totalTransaksi, totalPendapatan : integer
+    totalBarangTerjual : integer
+
+    menu : integer
+    keluar : boolean
+
+    lanjutBelanja, kodeProduk : string
+    namaDipilih : string
+    hargaDipilih, stokDipilih : integer
+    jumlahKeranjang, jumlahBeli : integer
+    jumlah1, jumlah2, jumlah3 : integer
+    valid : boolean
+
+    subtotal1, subtotal2, subtotal3 : integer
+    totalBelanja : integer
+    diskon, persentaseDiskon : float
+    potongan, totalBayar : integer
+
+    uangDiterima, kembalian : integer
+    pembayaranBerhasil : boolean
+    statusTransaksi : rune
+
+ALGORITMA
+    nama1 = "Air Mineral"
+    harga1 = 5000
+    stok1 = 20
+
+    nama2 = "Roti"
+    harga2 = 8000
+    stok2 = 15
+
+    nama3 = "Mi Instan"
+    harga3 = 3500
+    stok3 = 30
+
+    totalTransaksi = 0
+    totalPendapatan = 0
+    totalBarangTerjual = 0
+
+    keluar = false
+
+    while (keluar == false) do
+
+        output("\n========================================")
+        output("              MINIPOS SYSTEM")
+        output("         MINI MARKET POINT OF SALE")
+        output("========================================")
+        output("[1] Daftar Produk")
+        output("[2] Transaksi Baru")
+        output("[3] Laporan Penjualan")
+        output("[4] Keluar")
+        output("========================================")
+
+        output("Pilih menu: ")
+        input(menu)
+
+        if (menu == 1) then
+            output("\n========================================")
+            output("               DAFTAR PRODUK")
+            output("========================================")
+            output("Kode   Nama Produk       Harga       Stok")
+            output("----------------------------------------")
+            output("P001  ", nama1, "     Rp", harga1, "     ", stok1)
+            output("P002  ", nama2, "            Rp", harga2, "     ", stok2)
+            output("P003  ", nama3, "       Rp", harga3, "     ", stok3)
+            output("========================================")
+
+        else if (menu == 2) then
+            jumlah1 = 0
+            jumlah2 = 0
+            jumlah3 = 0
+
+            lanjutBelanja = "y"
+
+            output("\n========================================")
+            output("               TRANSAKSI BARU")
+            output("========================================")
+
+            while (lanjutBelanja == "y" OR lanjutBelanja == "Y") do
+                output("\nDAFTAR PRODUK")
+                output("P001 - ", nama1, " | Rp", harga1, " | Stok: ", stok1)
+                output("P002 - ", nama2, " | Rp", harga2, " | Stok: ", stok2)
+                output("P003 - ", nama3, " | Rp", harga3, " | Stok: ", stok3)
+
+                output("\nMasukkan kode produk: ")
+                input(kodeProduk)
+
+                namaDipilih = ""
+                hargaDipilih = 0
+                stokDipilih = 0
+                jumlahKeranjang = 0
+                valid = false
+
+                if (kodeProduk == "P001") then
+                    namaDipilih = nama1
+                    hargaDipilih = harga1
+                    stokDipilih = stok1
+                    jumlahKeranjang = jumlah1
+                    valid = true
+                else if (kodeProduk == "P002") then
+                    namaDipilih = nama2
+                    hargaDipilih = harga2
+                    stokDipilih = stok2
+                    jumlahKeranjang = jumlah2
+                    valid = true
+                else if (kodeProduk == "P003") then
+                    namaDipilih = nama3
+                    hargaDipilih = harga3
+                    stokDipilih = stok3
+                    jumlahKeranjang = jumlah3
+                    valid = true
+                endif
+
+                if (valid == true) then
+                    output("Produk: ", namaDipilih)
+                    output("Harga: Rp", hargaDipilih)
+                    output("Masukkan jumlah beli: ")
+                    input(jumlahBeli)
+
+                    if (jumlahBeli > 0) then
+                        if (jumlahBeli <= stokDipilih - jumlahKeranjang) then
+                            if (kodeProduk == "P001") then
+                                jumlah1 = jumlah1 + jumlahBeli
+                            else if (kodeProduk == "P002") then
+                                jumlah2 = jumlah2 + jumlahBeli
+                            else if (kodeProduk == "P003") then
+                                jumlah3 = jumlah3 + jumlahBeli
+                            endif
+
+                            output("Produk berhasil ditambahkan ke keranjang.")
+                        else
+                            output("Stok tidak mencukupi!")
+                            output("Stok tersedia: ", stokDipilih - jumlahKeranjang)
+                        endif
+                    else
+                        output("Jumlah pembelian harus lebih dari 0.")
+                    endif
+                else
+                    output("Kode produk tidak ditemukan!")
+                endif
+
+                output("\nTambah produk lagi? (y/n): ")
+                input(lanjutBelanja)
+
+                if ((lanjutBelanja != "y" AND lanjutBelanja != "Y") AND (lanjutBelanja != "n" AND lanjutBelanja != "N")) then
+                    output("Pilihan tidak valid. Transaksi dihentikan.")
+                    lanjutBelanja = "n"
+                endif
+            endwhile
+
+            subtotal1 = harga1 * jumlah1
+            subtotal2 = harga2 * jumlah2
+            subtotal3 = harga3 * jumlah3
+
+            totalBelanja = subtotal1 + subtotal2 + subtotal3
+
+            if (totalBelanja == 0) then
+                output("\nTransaksi dibatalkan karena tidak ada barang yang dibeli.")
+            else
+                diskon = 0
+                persentaseDiskon = 0
+
+                if (totalBelanja >= 100000) then
+                    persentaseDiskon = 0.10
+                else if (totalBelanja >= 50000) then
+                    persentaseDiskon = 0.05
+                endif
+
+                diskon = totalBelanja * persentaseDiskon
+                potongan = konversi_integer(diskon)
+                totalBayar = totalBelanja - potongan
+
+                output("\n========================================")
+                output("             RINGKASAN BELANJA")
+                output("========================================")
+
+                if (jumlah1 > 0) then
+                    output(nama1, "|", jumlah1, " x Rp", harga1, "= Rp", subtotal1)
+                endif
+                if (jumlah2 > 0) then
+                    output(nama2, "|", jumlah2, " x Rp", harga2, "= Rp", subtotal2)
+                endif
+                if (jumlah3 > 0) then
+                    output(nama3, "|", jumlah3, " x Rp", harga3, "= Rp", subtotal3)
+                endif
+
+                output("----------------------------------------")
+                output("Total Belanja :", "Rp", totalBelanja)
+                output("Diskon        :", persentaseDiskon * 100, "%")
+                output("Potongan      :", "Rp", potongan)
+                output("Total Bayar   :", "Rp", totalBayar)
+
+                pembayaranBerhasil = false
+
+                while (pembayaranBerhasil == false) do
+                    output("\nMasukkan uang pembayaran: Rp ")
+                    input(uangDiterima)
+
+                    if (uangDiterima >= totalBayar) then
+                        pembayaranBerhasil = true
+                    else
+                        output("Uang pembayaran kurang!")
+                        output("Kekurangan: Rp", totalBayar - uangDiterima)
+                        output("Silakan masukkan pembayaran kembali.")
+                    endif
+                endwhile
+
+                kembalian = uangDiterima - totalBayar
+
+                stok1 = stok1 - jumlah1
+                stok2 = stok2 - jumlah2
+                stok3 = stok3 - jumlah3
+
+                totalTransaksi = totalTransaksi + 1
+                totalPendapatan = totalPendapatan + totalBayar
+                totalBarangTerjual = totalBarangTerjual + jumlah1 + jumlah2 + jumlah3
+
+                statusTransaksi = 'S'
+
+                output("\n========================================")
+                output("              MINIPOS RECEIPT")
+                output("========================================")
+                output("Status Transaksi:", string(statusTransaksi))
+                output("----------------------------------------")
+
+                if (jumlah1 > 0) then
+                    output(nama1, "|", jumlah1, " x Rp", harga1, "= Rp", subtotal1)
+                endif
+                if (jumlah2 > 0) then
+                    output(nama2, "|", jumlah2, " x Rp", harga2, "= Rp", subtotal2)
+                endif
+                if (jumlah3 > 0) then
+                    output(nama3, "|", jumlah3, " x Rp", harga3, "= Rp", subtotal3)
+                endif
+
+                output("----------------------------------------")
+                output("Total Belanja :", "Rp", totalBelanja)
+                output("Diskon        :", "Rp", potongan)
+                output("Total Bayar   :", "Rp", totalBayar)
+                output("Uang Diterima :", "Rp", uangDiterima)
+                output("Kembalian     :", "Rp", kembalian)
+                output("========================================")
+                output("       TERIMA KASIH TELAH BERBELANJA")
+                output("========================================")
+            endif
+        else if (menu == 3) then
+            output("\n========================================")
+            output("            LAPORAN PENJUALAN")
+            output("========================================")
+            output("Total Transaksi     :", totalTransaksi)
+            output("Total Pendapatan    : Rp", totalPendapatan)
+            output("Total Barang Terjual:", totalBarangTerjual)
+            output("----------------------------------------")
+            output("Sisa Stok Produk:")
+            output(nama1, ":", stok1)
+            output(nama2, ":", stok2)
+            output(nama3, ":", stok3)
+            output("========================================")
+        else if (menu == 4) then
+            keluar = true
+            output("\nTerima kasih telah menggunakan MiniPOS!")
+        else
+            output("\nPilihan menu tidak valid!")
+        endif
+    endwhile
+END PROGRAM
